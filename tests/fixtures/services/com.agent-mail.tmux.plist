@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>AGENT_MAIL_CONFIG</key>
+		<string>/CONFIG/config.yaml</string>
+		<key>AGENT_MAIL_ROOT</key>
+		<string>/SPOOL</string>
+		<key>AGENT_MAIL_TMUX_SOCKET</key>
+		<string>agent-mail</string>
+		<key>PATH</key>
+		<string>/opt/agent $mail%/bin:/usr/bin:/bin:/usr/local/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.agent-mail.tmux</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/tmux</string>
+		<string>-D</string>
+		<string>-L</string>
+		<string>agent-mail</string>
+		<string>-f</string>
+		<string>/SETUP/tmux.conf</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+</dict>
+</plist>

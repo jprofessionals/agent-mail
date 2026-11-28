@@ -1,0 +1,11 @@
+[Unit]
+Description=Agent Mail independent tmux server
+
+[Service]
+Type=simple
+ExecStart=:"/usr/bin/tmux" -D -L agent-mail -f "/SETUP/tmux.conf"
+Restart=on-failure
+UMask=0077
+
+[Install]
+WantedBy=default.target

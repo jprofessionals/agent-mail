@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AbandonProcessGroup</key>
+	<true/>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>AGENT_MAIL_CONFIG</key>
+		<string>/CONFIG/config.yaml</string>
+		<key>AGENT_MAIL_ROOT</key>
+		<string>/SPOOL</string>
+		<key>AGENT_MAIL_TMUX_SOCKET</key>
+		<string>agent-mail</string>
+		<key>PATH</key>
+		<string>/opt/agent $mail%/bin:/usr/bin:/bin:/usr/local/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>com.agent-mail.waked</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/agent $mail%/bin/agent-mail</string>
+		<string>waked</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/SETUP/waked.stderr.log</string>
+	<key>StandardOutPath</key>
+	<string>/SETUP/waked.stdout.log</string>
+</dict>
+</plist>

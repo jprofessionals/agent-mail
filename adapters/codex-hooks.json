@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-mail hook session-start --client codex",
+            "timeout": 10,
+            "additionalContextLimit": 2000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-mail hook reply-wait --client codex",
+            "async": true,
+            "timeout": 5700,
+            "additionalContextLimit": 1000
+          }
+        ]
+      }
+    ]
+  }
+}

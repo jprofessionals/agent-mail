@@ -1,0 +1,18 @@
+[Unit]
+Description=Agent Mail wake daemon
+Requires=agent-mail-tmux.service
+After=agent-mail-tmux.service
+
+[Service]
+Type=simple
+Environment="AGENT_MAIL_CONFIG=/CONFIG/config.yaml"
+Environment="AGENT_MAIL_ROOT=/SPOOL"
+Environment="PATH=/opt/agent $mail%%/bin:/usr/bin:/bin:/usr/local/bin:/usr/sbin:/sbin"
+Environment="AGENT_MAIL_TMUX_SOCKET=agent-mail"
+ExecStart=:"/opt/agent $mail%%/bin/agent-mail" waked
+Restart=on-failure
+KillMode=process
+UMask=0077
+
+[Install]
+WantedBy=default.target

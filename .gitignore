@@ -1,0 +1,17 @@
+.serena/
+.agent-mail-root
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.worktree/
+.dashboard/
+__pycache__/
+.superpowers/
+.review-squad/
+.aws/
+.agents/
+.codex/
+
+# random stuff
+tmp/

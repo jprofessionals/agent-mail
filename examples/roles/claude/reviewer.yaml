@@ -1,0 +1,19 @@
+# After copying, review: agent-mail config import-roles --project PROJECT
+# Approve only after review: agent-mail config import-roles --project PROJECT --apply
+# Copy to <project>/.agent-mail/roles/reviewer.yaml.
+# The built-in reviewer prompt and model policy apply.
+# A woken session cannot answer permission prompts. These commands let it read
+# and post reviews through gh/glab. The API commands can write anywhere the
+# account has access; narrow the permissions to your intended review workflow.
+tool: claude
+lifecycle: ephemeral
+tool_args:
+  - --settings
+  - >-
+    {"permissions": {"allow": [
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh api:*)",
+      "Bash(glab mr view:*)",
+      "Bash(glab mr diff:*)",
+      "Bash(glab api:*)"]}}

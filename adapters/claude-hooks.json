@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-mail",
+            "args": ["hook", "session-start", "--client", "claude"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-mail",
+            "args": ["hook", "reply-wait", "--client", "claude"],
+            "async": true,
+            "timeout": 5700
+          }
+        ]
+      }
+    ]
+  }
+}

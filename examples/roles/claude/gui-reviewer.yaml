@@ -1,0 +1,15 @@
+# After copying, review: agent-mail config import-roles --project PROJECT
+# Approve only after review: agent-mail config import-roles --project PROJECT --apply
+# A Claude reviewer for user interfaces. Configure browser tools in your client.
+# Copy to <project>/.agent-mail/roles/gui-reviewer.yaml.
+# gui-reviewer is not built in, so this template supplies its own prompt.
+tool: claude
+lifecycle: ephemeral
+# Driving a browser takes many long turns; medium effort keeps them affordable.
+model: opus
+effort: medium
+prompt: |
+  Review the user interface the message points to by using it in a browser.
+  Report each defect with the page, the steps to reproduce and a screenshot
+  path, separate blocking issues from advice, and say plainly when you found
+  nothing.
